@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Delhi Metro Crowd Predictor</title>
+  <meta name="description" content="A minimal, human-centric crowd forecast UI for Delhi Metro stations." />
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+<base target="_blank">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <main class="shell">
+    <header class="hero">
+      <p class="eyebrow">Local model · quick forecast</p>
+      <h1>Know the crowd before you board.</h1>
+      <p class="lede">Choose the trip context and get a clear Low, Medium, or High crowd signal with confidence.</p>
+      <div class="pill" id="connection-pill" data-state="idle">
+        <span class="pill-dot" aria-hidden="true"></span>
+        <span id="connection-text">Connecting to model…</span>
+      </div>
+    </header>
+
+    <section class="layout" aria-label="Crowd prediction workspace">
+      <form id="predict-form" class="card form-card" aria-describedby="status-message">
+        <div class="card-heading">
+          <span class="step" aria-hidden="true">1</span>
+          <div>
+            <h2>Trip context</h2>
+            <p>All fields are required.</p>
+          </div>
+        </div>
+
+        <div class="fields">
+          <label class="field">
+            <span>Station</span>
+            <select id="select-station" required></select>
+          </label>
+          <label class="field">
+            <span>Line</span>
+            <select id="select-line" required></select>
+          </label>
+          <label class="field">
+            <span>Day type</span>
+            <select id="select-day-type" required></select>
+          </label>
+          <label class="field">
+            <span>Season</span>
+            <select id="select-season" required></select>
+          </label>
+          <label class="field field-wide">
+            <span>Weather</span>
+            <select id="select-weather" required></select>
+          </label>
+        </div>
+
+        <button class="predict-btn" id="btn-predict" type="submit" disabled>
+          <span class="btn-label">Predict crowd level</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+        <p class="status" id="status-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="side" aria-label="Model insights">
+        <section class="card" aria-labelledby="priors-title">
+          <div class="card-heading">
+            <span class="step ghost" aria-hidden="true">i</span>
+            <div>
+              <h2 id="priors-title">Training mix</h2>
+              <p>How often each label appears in the dataset.</p>
+            </div>
+          </div>
+          <div id="priors" class="bars" aria-label="Class distribution in training data"></div>
+        </section>
+
+        <section id="result-card" class="card result-card" aria-labelledby="result-title" hidden>
+          <div class="result-top">
+            <div>
+              <p class="eyebrow">Forecast</p>
+              <h2 id="result-title">Prediction result</h2>
+            </div>
+            <span id="result-badge" class="badge">—</span>
+          </div>
+
+          <p id="result-label" class="result-label">—</p>
+          <div id="probabilities" class="bars probability-bars" aria-label="Model confidence"></div>
+        </section>
+      </aside>
+    </section>
+
+    <footer class="footer">Built for quick decisions · Runs against your local prediction API</footer>
+  </main>
+</body>
+</html>
